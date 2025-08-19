@@ -10,7 +10,7 @@ import spark.Spark;
 import static spark.Spark.post;
 
 public class Whatsapp {
-    // Find your Account Sid and Token at twilio.com/console
+    
     public static final String ACCOUNT_SID = "AC4e7d04be05b9610cdd6fe99a2b54746d";
     public static final String AUTH_TOKEN = "2aeb3ec91936c23e56404f92f5c097c4";
 
@@ -23,7 +23,7 @@ public class Whatsapp {
         String messageBody = "(job name) (hours worked) (steel hours)";
         String[] recipients = {
                 "whatsapp:+17153389364"
-                // Add more numbers as needed
+                //Numbers of employees
         };
 
         // Send the message to each recipient
@@ -31,17 +31,17 @@ public class Whatsapp {
         for (String recipient : recipients) {
             Message message = Message.creator(
                     new PhoneNumber(recipient),
-                    new PhoneNumber("whatsapp:+18554265084"), // Twilio sandbox number or your Twilio number
+                    new PhoneNumber("whatsapp:+18554265084"), // Twilio number
                     messageBody
             ).create();
 
             System.out.println("Message sent to " + recipient + " with SID: " + message.getSid());
         }
 
-        // Start the Spark web server
-        Spark.port(4567); // You can set the port number as needed
+        // Start the web server
+        Spark.port(4567);
 
-        // Define the endpoint to handle incoming messages
+        // handle incoming messages
         post("/sms", (request, response) -> handleIncomingMessage(request, response));
     }
 
@@ -54,12 +54,7 @@ public class Whatsapp {
 
         // Process the incoming message here
 
-        // Respond to the message (optional)
-        Message message = Message.creator(
-                new PhoneNumber(from),
-                new PhoneNumber("whatsapp:+18554265084"), // Twilio sandbox number or your Twilio number
-                "Thank you for your message!"
-        ).create();
+        
 
         System.out.println("Reply sent to " + from + " with SID: " + message.getSid());
 
